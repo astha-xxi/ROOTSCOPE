@@ -9,10 +9,12 @@ streamlit run app.py
 ```
 
 ## Project Structure
-- `rootscope/`: Core package containing all algorithmic engines (core, rootvision, rootdynamics, discovery, forecast, spectra).
+- `rootscope/`: Python package containing all algorithmic engines (core, rootvision, rootdynamics, discovery, forecast, spectra).
 - `app.py`: Streamlit-based interactive multi-page dashboard.
-- `tests/`: Automated unittest configurations.
-- `data/`: Sample raw and processed root metrics.
+- `tests/`: Automated unittest suite; run it with `python -m unittest discover -s tests`.
+- `docs/`: Scientific methodology, protocol, provenance, limitations, and release documentation.
+- `data/`: Sample root metrics, synthetic mask images, and analysis figures.
+- `RootDynamics/`: RootDynamics experiment reports.
 
 ## Scientific Limitations
 - **Pixel Scale**: Measurements are natively computed in pixel units (px). Real physical conversion (e.g., mm) is uncalibrated without specific magnification metadata.
