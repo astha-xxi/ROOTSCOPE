@@ -10,7 +10,27 @@ class RootTrajectoryEngine:
         if df.empty:
             return pd.DataFrame()
 
-        df_sorted = df.sort_values(by=[id_col, time_col]).copy()
+        required_columns = set(feature_cols) | {id_col, time_col}
+        missing_columns = required_columns - set(df.columns)
+        if missing_columns:
+            raise ValueError(
+                "Missing trajectory columns: " + ", ".join(sorted(missing_columns))
+            )
+        if df[id_col].isna().any():
+            raise ValueError(f"Trajectory group column '{id_col}' contains missing values.")
+
+        numeric_columns = [time_col, *feature_cols]
+        try:
+            df_sorted = df.copy()
+            df_sorted[numeric_columns] = df_sorted[numeric_columns].apply(
+                pd.to_numeric, errors="raise"
+            )
+        except (TypeError, ValueError) as exc:
+            raise ValueError("Trajectory times and features must be numeric.") from exc
+        if not np.isfinite(df_sorted[numeric_columns].to_numpy(dtype=float)).all():
+            raise ValueError("Trajectory times and features must be finite.")
+
+        df_sorted = df_sorted.sort_values(by=[id_col, time_col]).copy()
         derivatives_list = []
 
         for sample_id, group in df_sorted.groupby(id_col):
@@ -48,6 +68,17 @@ class RootTrajectoryEngine:
 class ConstrainedDTW:
     @staticmethod
     def dtw_distance(s1, s2, window=None):
+        s1 = np.asarray(s1, dtype=float)
+        s2 = np.asarray(s2, dtype=float)
+        if s1.ndim != 1 or s2.ndim != 1 or s1.size == 0 or s2.size == 0:
+            raise ValueError("DTW inputs must be non-empty one-dimensional sequences.")
+        if not np.isfinite(s1).all() or not np.isfinite(s2).all():
+            raise ValueError("DTW inputs must contain only finite values.")
+        if window is not None and (
+            isinstance(window, bool) or not isinstance(window, int) or window < 0
+        ):
+            raise ValueError("DTW window must be a non-negative integer.")
+
         n, m = len(s1), len(s2)
         dtw_matrix = np.full((n + 1, m + 1), np.inf)
         dtw_matrix[0, 0] = 0.0

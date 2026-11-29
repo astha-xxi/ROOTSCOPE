@@ -16,19 +16,40 @@ class RootDiscoveryEngine:
         3. Cohort categorization via KMeans.
         4. Outlier/Anomaly detection using IsolationForest.
         """
+        if not feature_cols or len(set(feature_cols)) != len(feature_cols):
+            raise ValueError("feature_cols must contain distinct feature column names.")
+        if isinstance(n_clusters, bool) or not isinstance(n_clusters, int) or n_clusters < 1:
+            raise ValueError("n_clusters must be a positive integer.")
+        missing_columns = set(feature_cols) - set(df.columns)
+        if missing_columns:
+            raise ValueError(
+                "Missing clustering columns: " + ", ".join(sorted(missing_columns))
+            )
         if df.empty or len(df) < n_clusters:
-            res = df.copy()
-            res["cluster"] = 0
-            res["anomaly"] = 1
-            res["pca_1"] = 0.0
-            res["pca_2"] = 0.0
-            return res, [1.0], np.zeros((1, len(feature_cols)))
+            raise ValueError(
+                "The number of observations must be at least n_clusters."
+            )
 
-        X = df[feature_cols].fillna(0).values
+        try:
+            feature_frame = df[feature_cols].apply(pd.to_numeric, errors="raise")
+        except (TypeError, ValueError) as exc:
+            raise ValueError("Clustering features must be numeric.") from exc
+        if feature_frame.isna().any().any() or not np.isfinite(
+            feature_frame.to_numpy(dtype=float)
+        ).all():
+            raise ValueError(
+                "Clustering features must not contain missing or non-finite values."
+            )
+
+        X = feature_frame.to_numpy(dtype=float)
+        if np.unique(X, axis=0).shape[0] < n_clusters:
+            raise ValueError(
+                "The number of distinct feature rows must be at least n_clusters."
+            )
         scaler = StandardScaler()
         X_scaled = scaler.fit_transform(X)
 
-        pca = PCA(n_components=min(2, X_scaled.shape[1]))
+        pca = PCA(n_components=min(2, X_scaled.shape[1], X_scaled.shape[0]))
         X_pca = pca.fit_transform(X_scaled)
 
         kmeans = KMeans(n_clusters=n_clusters, random_state=42, n_init=10)
