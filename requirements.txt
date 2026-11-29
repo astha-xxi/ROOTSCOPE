@@ -1,0 +1,8 @@
+streamlit>=1.22.0
+opencv-python-headless
+numpy
+pandas
+scikit-image
+scikit-learn
+scipy
+matplotlib

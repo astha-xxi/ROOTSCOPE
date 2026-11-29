@@ -1,0 +1,17 @@
+species,rhizobox_id,time_days,length_px,mean_diameter_px,candidate_junctions_count,provenance
+sweet_corn,box_00,1,39.0,5.991421356237309,0,Synthetic_Validation_Cohort
+sweet_corn,box_00,3,180.15379999999985,5.295023876798423,1,Synthetic_Validation_Cohort
+sweet_corn,box_00,7,420.4495999999995,5.3446832232684205,2,Synthetic_Validation_Cohort
+sweet_corn,box_00,10,628.230600000001,5.296080279249346,3,Synthetic_Validation_Cohort
+peanut,box_01,1,20.0,5.983659726166304,0,Synthetic_Validation_Cohort
+peanut,box_01,3,134.15379999999988,5.017853777078145,1,Synthetic_Validation_Cohort
+peanut,box_01,7,319.4495999999996,5.108301100233101,2,Synthetic_Validation_Cohort
+peanut,box_01,10,474.23059999999924,5.03168116462593,3,Synthetic_Validation_Cohort
+sweet_corn,box_02,1,34.0,5.990195835699782,0,Synthetic_Validation_Cohort
+sweet_corn,box_02,3,183.15379999999985,5.30776440914544,1,Synthetic_Validation_Cohort
+sweet_corn,box_02,7,414.4495999999995,5.334198154840715,2,Synthetic_Validation_Cohort
+sweet_corn,box_02,10,618.2306000000009,5.283374147105833,3,Synthetic_Validation_Cohort
+peanut,box_03,1,23.0,5.985702260395516,0,Synthetic_Validation_Cohort
+peanut,box_03,3,126.15379999999989,4.945769650625165,1,Synthetic_Validation_Cohort
+peanut,box_03,7,303.4495999999996,5.05425874267147,2,Synthetic_Validation_Cohort
+peanut,box_03,10,468.23059999999924,5.017300191823344,3,Synthetic_Validation_Cohort
