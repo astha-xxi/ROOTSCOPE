@@ -11,6 +11,12 @@ class RootTopologyEngine:
         Binarizes grayscale images using Otsu thresholding.
         Outputs are guaranteed to be normalized to absolute [0, 255] intervals.
         """
+        if not isinstance(img_gray, np.ndarray) or img_gray.ndim != 2:
+            raise ValueError("Expected a two-dimensional grayscale image array.")
+        if img_gray.size == 0:
+            raise ValueError("Cannot process an empty grayscale image.")
+        if img_gray.dtype != np.uint8:
+            raise ValueError("Grayscale image must use 8-bit unsigned pixel values.")
         _, thresh = cv2.threshold(img_gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
         return thresh
 
@@ -22,6 +28,13 @@ class RootTopologyEngine:
         2. Euclidean Distance Transform (EDT) Local Diameters.
         3. Connected Component Clustered Junctions.
         """
+        if not isinstance(binary_mask, np.ndarray) or binary_mask.ndim != 2:
+            raise ValueError("Expected a two-dimensional binary mask array.")
+        if binary_mask.size == 0:
+            raise ValueError("Cannot analyze an empty binary mask.")
+        if binary_mask.dtype != np.uint8:
+            raise ValueError("Binary mask must use 8-bit unsigned pixel values.")
+
         if np.sum(binary_mask) == 0:
             return {
                 "geodesic_length_px": 0.0,
